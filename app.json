@@ -17,7 +17,8 @@
         "NSCameraUsageDescription": "This app does not access the camera.",
         "NSPhotoLibraryUsageDescription": "This app does not access photos.",
         "NSMicrophoneUsageDescription": "This app does not access the microphone.",
-        "NSLocationWhenInUseUsageDescription": "This app does not access location."
+        "NSLocationWhenInUseUsageDescription": "This app does not access location.",
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
@@ -33,9 +34,19 @@
       "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
-    "plugins": ["expo-router", "expo-font", "expo-web-browser"],
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-web-browser"
+    ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "f3e7c586-b508-40a9-ad42-6e86cd729999"
+      }
     }
   }
 }
