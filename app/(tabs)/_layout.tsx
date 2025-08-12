@@ -53,7 +53,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="workstreams"
         options={{
-          title: 'Workstreams',
+          title: 'Projects',
           tabBarIcon: ({ size, color }) => (
             <FolderOpen size={size} color={color} strokeWidth={2} />
           ),

@@ -14,10 +14,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { X, Palette, Plus, Trash2, Link } from 'lucide-react-native';
 import { TaskManager } from '@/services/TaskManager';
 
-interface WorkstreamModalProps {
+interface ProjectModalProps {
   visible: boolean;
   onClose: () => void;
-  onWorkstreamCreated: () => void;
+  onProjectCreated: () => void;
 }
 
 const colorOptions = [
@@ -25,7 +25,7 @@ const colorOptions = [
   '#ef4444', '#ec4899', '#6366f1', '#10b981'
 ];
 
-export function WorkstreamModal({ visible, onClose, onWorkstreamCreated }: WorkstreamModalProps) {
+export function ProjectModal({ visible, onClose, onProjectCreated }: ProjectModalProps) {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [links, setLinks] = useState<string[]>(['']);
@@ -61,7 +61,7 @@ export function WorkstreamModal({ visible, onClose, onWorkstreamCreated }: Works
 
   const handleCreate = async () => {
     if (!name.trim()) {
-      Alert.alert('Error', 'Please enter a workstream name');
+      Alert.alert('Error', 'Please enter a Project name');
       return;
     }
 
@@ -69,7 +69,7 @@ export function WorkstreamModal({ visible, onClose, onWorkstreamCreated }: Works
 
     try {
       const validLinks = links.filter(link => link.trim() !== '');
-      await TaskManager.createWorkstream(
+      await TaskManager.createProject(
         name.trim(),
         description.trim() || undefined,
         selectedColor,
@@ -77,10 +77,10 @@ export function WorkstreamModal({ visible, onClose, onWorkstreamCreated }: Works
       );
 
       resetForm();
-      onWorkstreamCreated();
+      onProjectCreated();
       onClose();
     } catch (error) {
-      Alert.alert('Error', 'Failed to create workstream');
+      Alert.alert('Error', 'Failed to create Project');
     } finally {
       setIsCreating(false);
     }
@@ -90,7 +90,7 @@ export function WorkstreamModal({ visible, onClose, onWorkstreamCreated }: Works
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet">
       <SafeAreaView style={styles.container}>
         <View style={styles.header}>
-          <Text style={styles.title}>Create Workstream</Text>
+          <Text style={styles.title}>Create Project</Text>
           <TouchableOpacity onPress={onClose} style={styles.closeButton}>
             <X size={24} color={isDark ? '#ffffff' : '#374151'} />
           </TouchableOpacity>
@@ -99,7 +99,7 @@ export function WorkstreamModal({ visible, onClose, onWorkstreamCreated }: Works
         <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
           <View style={styles.form}>
             <View style={styles.field}>
-              <Text style={styles.label}>Workstream Name</Text>
+              <Text style={styles.label}>Project Name</Text>
               <TextInput
                 style={styles.input}
                 value={name}
@@ -116,7 +116,7 @@ export function WorkstreamModal({ visible, onClose, onWorkstreamCreated }: Works
                 style={[styles.input, styles.textArea]}
                 value={description}
                 onChangeText={setDescription}
-                placeholder="Describe this workstream..."
+                placeholder="Describe this Project..."
                 placeholderTextColor={isDark ? '#6b7280' : '#9ca3af'}
                 multiline
                 numberOfLines={3}
@@ -197,7 +197,7 @@ export function WorkstreamModal({ visible, onClose, onWorkstreamCreated }: Works
             disabled={isCreating || !name.trim()}
           >
             <Text style={styles.createButtonText}>
-              {isCreating ? 'Creating...' : 'Create Workstream'}
+              {isCreating ? 'Creating...' : 'Create Project'}
             </Text>
           </TouchableOpacity>
         </View>

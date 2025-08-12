@@ -92,6 +92,7 @@ export default function BacklogScreen() {
                   onDelete={() => handleTaskDelete(task.id)}
                   onScheduleForToday={() => handleScheduleForToday(task.id)}
                   showMoveToToday={true}
+                  hideCheckbox={true}
                 />
               ))}
             </View>

@@ -19,8 +19,8 @@ interface TaskCreationModalProps {
   selectedHour?: number | null;
   onTaskCreated: () => void;
   forceUnscheduled?: boolean;
-  workstreamId?: string;
-  workstreamName?: string;
+  ProjectId?: string;
+  ProjectName?: string;
 }
 
 export function TaskCreationModal({ 
@@ -29,8 +29,8 @@ export function TaskCreationModal({
   selectedHour,
   onTaskCreated,
   forceUnscheduled = false,
-  workstreamId,
-  workstreamName
+  ProjectId,
+  ProjectName
 }: TaskCreationModalProps) {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
@@ -65,8 +65,8 @@ export function TaskCreationModal({
         description: description.trim() || undefined,
         completed: false,
         priority: 'medium' as const,
-        workstreamId: workstreamId,
-        scheduledDate: forceUnscheduled || workstreamId ? undefined : new Date(),
+        ProjectId: ProjectId,
+        scheduledDate: forceUnscheduled || ProjectId ? undefined : new Date(),
       };
 
       await TaskManager.createTask(taskData);
@@ -86,10 +86,10 @@ export function TaskCreationModal({
           <View style={styles.header}>
             <View style={styles.headerContent}>
               <Text style={styles.title}>
-                {workstreamId ? 'Add Task' : 'Create New Task'}
+                {ProjectId ? 'Add Task' : 'Create New Task'}
               </Text>
-              {workstreamName && (
-                <Text style={styles.subtitle}>to {workstreamName}</Text>
+              {ProjectName && (
+                <Text style={styles.subtitle}>to {ProjectName}</Text>
               )}
             </View>
             <TouchableOpacity onPress={onClose} style={styles.closeButton}>
@@ -129,7 +129,7 @@ export function TaskCreationModal({
               disabled={isCreating || !title.trim()}
             >
               <Text style={styles.createButtonText}>
-                {isCreating ? 'Creating...' : (workstreamId ? 'Add Task' : 'Create Task')}
+                {isCreating ? 'Creating...' : (ProjectId ? 'Add Task' : 'Create Task')}
               </Text>
             </TouchableOpacity>
           </View>

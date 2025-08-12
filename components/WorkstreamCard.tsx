@@ -8,25 +8,25 @@ import {
 } from 'react-native';
 import { router } from 'expo-router';
 import { FolderOpen, MoveVertical as MoreVertical, Trash2 } from 'lucide-react-native';
-import { Workstream } from '@/types/Task';
+import { Project } from '@/types/Task';
 
-interface WorkstreamCardProps {
-  workstream: Workstream;
+interface ProjectCardProps {
+  Project: Project;
   onEdit: () => void;
   onDelete: (id: string) => void;
 }
 
-export function WorkstreamCard({ workstream, onEdit, onDelete }: WorkstreamCardProps) {
+export function ProjectCard({ Project, onEdit, onDelete }: ProjectCardProps) {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
-  const styles = createStyles(isDark, workstream.color);
+  const styles = createStyles(isDark, Project.color);
 
-  const completionPercentage = workstream.taskCount > 0 
-    ? Math.round((workstream.completedTasks / workstream.taskCount) * 100)
+  const completionPercentage = Project.taskCount > 0 
+    ? Math.round((Project.completedTasks / Project.taskCount) * 100)
     : 0;
 
   const handlePress = () => {
-    router.push(`/workstream/${workstream.id}`);
+    router.push(`/Project/${Project.id}`);
   };
 
   return (
@@ -34,21 +34,21 @@ export function WorkstreamCard({ workstream, onEdit, onDelete }: WorkstreamCardP
       <View style={styles.content}>
         <View style={styles.header}>
           <View style={styles.iconContainer}>
-            <FolderOpen size={24} color={workstream.color} />
+            <FolderOpen size={24} color={Project.color} />
           </View>
-          <View style={styles.workstreamInfo}>
+          <View style={styles.ProjectInfo}>
             <Text style={styles.title} numberOfLines={1}>
-              {workstream.name}
+              {Project.name}
             </Text>
-            {workstream.description && (
+            {Project.description && (
               <Text style={styles.description} numberOfLines={2}>
-                {workstream.description}
+                {Project.description}
               </Text>
             )}
           </View>
           <TouchableOpacity
             style={styles.deleteButton}
-            onPress={() => onDelete(workstream.id)}
+            onPress={() => onDelete(Project.id)}
           >
             <Trash2 size={16} color="#999999" />
           </TouchableOpacity>
@@ -56,9 +56,9 @@ export function WorkstreamCard({ workstream, onEdit, onDelete }: WorkstreamCardP
 
         <View style={styles.stats}>
           <View style={styles.taskCount}>
-            <Text style={styles.taskCountNumber}>{workstream.taskCount}</Text>
+            <Text style={styles.taskCountNumber}>{Project.taskCount}</Text>
             <Text style={styles.taskCountLabel}>
-              {workstream.taskCount === 1 ? 'task' : 'tasks'}
+              {Project.taskCount === 1 ? 'task' : 'tasks'}
             </Text>
           </View>
           
@@ -69,7 +69,7 @@ export function WorkstreamCard({ workstream, onEdit, onDelete }: WorkstreamCardP
                   styles.progressFill, 
                   { 
                     width: `${completionPercentage}%`,
-                    backgroundColor: workstream.color,
+                    backgroundColor: Project.color,
                   }
                 ]} 
               />
@@ -110,7 +110,7 @@ const createStyles = (isDark: boolean, accentColor: string) => StyleSheet.create
     borderWidth: 1,
     borderColor: accentColor + '20',
   },
-  workstreamInfo: {
+  ProjectInfo: {
     flex: 1,
   },
   title: {

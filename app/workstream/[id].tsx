@@ -13,53 +13,53 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, router } from 'expo-router';
 import { ArrowLeft, Plus, ExternalLink, FolderOpen } from 'lucide-react-native';
 import { TaskManager } from '@/services/TaskManager';
-import { Task, Workstream } from '@/types/Task';
+import { Task, Project } from '@/types/Task';
 import TaskCard from '@/components/TaskCard';
 import { TaskCreationModal } from '@/components/TaskCreationModal';
 
-export default function WorkstreamDetailScreen() {
+export default function ProjectDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const [workstream, setWorkstream] = useState<Workstream | null>(null);
+  const [Project, setProject] = useState<Project | null>(null);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const colorScheme = useColorScheme();
 
   const isDark = colorScheme === 'dark';
-  const styles = createStyles(isDark, workstream?.color || '#03582f');
+  const styles = createStyles(isDark, Project?.color || '#03582f');
 
   useEffect(() => {
     if (id) {
-      loadWorkstreamData();
+      loadProjectData();
     }
   }, [id]);
 
-  const loadWorkstreamData = async () => {
+  const loadProjectData = async () => {
     if (!id) return;
     
-    const workstreams = await TaskManager.getWorkstreams();
-    const currentWorkstream = workstreams.find(ws => ws.id === id);
+    const Projects = await TaskManager.getProjects();
+    const currentProject = Projects.find(ws => ws.id === id);
     
-    if (currentWorkstream) {
-      setWorkstream(currentWorkstream);
+    if (currentProject) {
+      setProject(currentProject);
       const allTasks = await TaskManager.getAllTasks();
-      const workstreamTasks = allTasks.filter(task => task.workstreamId === id);
-      setTasks(workstreamTasks);
+      const ProjectTasks = allTasks.filter(task => task.ProjectId === id);
+      setTasks(ProjectTasks);
     }
   };
 
   const handleTaskComplete = async (taskId: string) => {
     await TaskManager.toggleTaskComplete(taskId);
-    loadWorkstreamData();
+    loadProjectData();
   };
 
   const handleTaskDelete = async (taskId: string) => {
     await TaskManager.deleteTask(taskId);
-    loadWorkstreamData();
+    loadProjectData();
   };
 
   const handleScheduleForToday = async (taskId: string) => {
     await TaskManager.updateTask(taskId, { scheduledDate: new Date() });
-    loadWorkstreamData();
+    loadProjectData();
   };
 
   const handleLinkPress = async (url: string) => {
@@ -76,10 +76,10 @@ export default function WorkstreamDetailScreen() {
   };
 
   const handleTaskCreated = async () => {
-    loadWorkstreamData();
+    loadProjectData();
   };
 
-  if (!workstream) {
+  if (!Project) {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.header}>
@@ -103,7 +103,7 @@ export default function WorkstreamDetailScreen() {
           <ArrowLeft size={24} color={isDark ? '#ffffff' : '#111827'} />
         </TouchableOpacity>
         <Text style={styles.headerTitle} numberOfLines={1}>
-          {workstream.name}
+          {Project.name}
         </Text>
         <TouchableOpacity
           style={styles.addButton}
@@ -115,14 +115,14 @@ export default function WorkstreamDetailScreen() {
 
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         <View style={styles.content}>
-          {/* Workstream Info */}
+          {/* Project Info */}
           <View style={styles.infoCard}>
             <View style={styles.infoHeader}>
               <View style={styles.iconContainer}>
-                <FolderOpen size={24} color={workstream.color} />
+                <FolderOpen size={24} color={Project.color} />
               </View>
               <View style={styles.infoContent}>
-                <Text style={styles.workstreamName}>{workstream.name}</Text>
+                <Text style={styles.ProjectName}>{Project.name}</Text>
                 <View style={styles.statsRow}>
                   <Text style={styles.taskCount}>
                     {tasks.length} {tasks.length === 1 ? 'task' : 'tasks'}
@@ -134,24 +134,24 @@ export default function WorkstreamDetailScreen() {
               </View>
             </View>
 
-            {workstream.description && (
+            {Project.description && (
               <View style={styles.descriptionSection}>
                 <Text style={styles.sectionTitle}>Description</Text>
-                <Text style={styles.description}>{workstream.description}</Text>
+                <Text style={styles.description}>{Project.description}</Text>
               </View>
             )}
 
-            {workstream.links && workstream.links.length > 0 && (
+            {Project.links && Project.links.length > 0 && (
               <View style={styles.linksSection}>
                 <Text style={styles.sectionTitle}>Links</Text>
                 <View style={styles.linksList}>
-                  {workstream.links.map((link, index) => (
+                  {Project.links.map((link, index) => (
                     <TouchableOpacity
                       key={index}
                       style={styles.linkItem}
                       onPress={() => handleLinkPress(link)}
                     >
-                      <ExternalLink size={16} color={workstream.color} />
+                      <ExternalLink size={16} color={Project.color} />
                       <Text style={styles.linkText} numberOfLines={1}>
                         {link}
                       </Text>
@@ -169,7 +169,7 @@ export default function WorkstreamDetailScreen() {
                     styles.progressFill, 
                     { 
                       width: `${completionPercentage}%`,
-                      backgroundColor: workstream.color,
+                      backgroundColor: Project.color,
                     }
                   ]} 
                 />
@@ -182,10 +182,10 @@ export default function WorkstreamDetailScreen() {
             <View style={styles.emptyState}>
               <Text style={styles.emptyTitle}>No tasks yet</Text>
               <Text style={styles.emptyDescription}>
-                Add your first task to this workstream
+                Add your first task to this Project
               </Text>
               <TouchableOpacity
-                style={[styles.emptyCreateButton, { backgroundColor: workstream.color }]}
+                style={[styles.emptyCreateButton, { backgroundColor: Project.color }]}
                 onPress={() => setShowCreateModal(true)}
               >
                 <Text style={styles.emptyCreateButtonText}>Add First Task</Text>
@@ -235,7 +235,7 @@ export default function WorkstreamDetailScreen() {
 
       {/* Floating Action Button */}
       <TouchableOpacity
-        style={[styles.fab, { backgroundColor: workstream.color }]}
+        style={[styles.fab, { backgroundColor: Project.color }]}
         onPress={() => setShowCreateModal(true)}
       >
         <Plus size={24} color="#ffffff" strokeWidth={2.5} />
@@ -245,8 +245,8 @@ export default function WorkstreamDetailScreen() {
         visible={showCreateModal}
         onClose={() => setShowCreateModal(false)}
         onTaskCreated={handleTaskCreated}
-        workstreamId={id}
-        workstreamName={workstream.name}
+        ProjectId={id}
+        ProjectName={Project.name}
         forceUnscheduled={true}
         forceUnscheduled={true}
       />
@@ -328,7 +328,7 @@ const createStyles = (isDark: boolean, accentColor: string) => StyleSheet.create
   infoContent: {
     flex: 1,
   },
-  workstreamName: {
+  ProjectName: {
     fontSize: 24,
     fontWeight: '700',
     fontFamily: 'Inter-Bold',

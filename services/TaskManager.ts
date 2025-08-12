@@ -1,8 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Task, Workstream } from '@/types/Task';
+import { Task, Project } from '@/types/Task';
 
 const TASKS_KEY = 'taskflow_tasks';
-const WORKSTREAMS_KEY = 'taskflow_workstreams';
+const ProjectS_KEY = 'taskflow_Projects';
 
 export class TaskManager {
   static async getAllTasks(): Promise<Task[]> {
@@ -93,50 +93,50 @@ export class TaskManager {
     return tasks.filter(task => !task.scheduledDate && !task.completed);
   }
 
-  // Workstreams
-  static async getWorkstreams(): Promise<Workstream[]> {
+  // Projects
+  static async getProjects(): Promise<Project[]> {
     try {
-      const workstreamsJson = await AsyncStorage.getItem(WORKSTREAMS_KEY);
-      if (!workstreamsJson) return [];
+      const ProjectsJson = await AsyncStorage.getItem(ProjectS_KEY);
+      if (!ProjectsJson) return [];
       
-      const workstreams = JSON.parse(workstreamsJson);
+      const Projects = JSON.parse(ProjectsJson);
       const tasks = await this.getAllTasks();
       
-      return workstreams.map((ws: any) => {
-        const workstreamTasks = tasks.filter(task => task.workstreamId === ws.id);
+      return Projects.map((ws: any) => {
+        const ProjectTasks = tasks.filter(task => task.ProjectId === ws.id);
         return {
           ...ws,
           createdAt: new Date(ws.createdAt),
-          taskCount: workstreamTasks.length,
-          completedTasks: workstreamTasks.filter(task => task.completed).length,
+          taskCount: ProjectTasks.length,
+          completedTasks: ProjectTasks.filter(task => task.completed).length,
         };
       });
     } catch (error) {
-      console.error('Error loading workstreams:', error);
+      console.error('Error loading Projects:', error);
       return [];
     }
   }
 
-  static async saveWorkstreams(workstreams: Workstream[]): Promise<void> {
+  static async saveProjects(Projects: Project[]): Promise<void> {
     try {
-      const workstreamsToSave = workstreams.map(ws => ({
+      const ProjectsToSave = Projects.map(ws => ({
         ...ws,
         taskCount: undefined,
         completedTasks: undefined,
       }));
-      await AsyncStorage.setItem(WORKSTREAMS_KEY, JSON.stringify(workstreamsToSave));
+      await AsyncStorage.setItem(ProjectS_KEY, JSON.stringify(ProjectsToSave));
     } catch (error) {
-      console.error('Error saving workstreams:', error);
+      console.error('Error saving Projects:', error);
     }
   }
 
-  static async createWorkstream(
+  static async createProject(
     name: string,
     description?: string,
     color: string = '#14b8a6',
     links: string[] = []
-  ): Promise<Workstream> {
-    const newWorkstream: Workstream = {
+  ): Promise<Project> {
+    const newProject: Project = {
       id: Date.now().toString() + Math.random().toString(36).substr(2, 9),
       name,
       description,
@@ -147,23 +147,23 @@ export class TaskManager {
       createdAt: new Date(),
     };
 
-    const workstreams = await this.getWorkstreams();
-    workstreams.push(newWorkstream);
-    await this.saveWorkstreams(workstreams);
+    const Projects = await this.getProjects();
+    Projects.push(newProject);
+    await this.saveProjects(Projects);
     
-    return newWorkstream;
+    return newProject;
   }
 
-  static async deleteWorkstream(workstreamId: string): Promise<void> {
-    const workstreams = await this.getWorkstreams();
-    const filteredWorkstreams = workstreams.filter(ws => ws.id !== workstreamId);
-    await this.saveWorkstreams(filteredWorkstreams);
+  static async deleteProject(ProjectId: string): Promise<void> {
+    const Projects = await this.getProjects();
+    const filteredProjects = Projects.filter(ws => ws.id !== ProjectId);
+    await this.saveProjects(filteredProjects);
     
-    // Update tasks to remove workstream reference
+    // Update tasks to remove Project reference
     const tasks = await this.getAllTasks();
     const updatedTasks = tasks.map(task => 
-      task.workstreamId === workstreamId 
-        ? { ...task, workstreamId: undefined, updatedAt: new Date() }
+      task.ProjectId === ProjectId 
+        ? { ...task, ProjectId: undefined, updatedAt: new Date() }
         : task
     );
     await this.saveTasks(updatedTasks);

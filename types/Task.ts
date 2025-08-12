@@ -4,14 +4,14 @@ export interface Task {
   description?: string;
   completed: boolean;
   priority: 'low' | 'medium' | 'high';
-  workstreamId?: string;
+  ProjectId?: string;
   estimatedMinutes?: number;
   scheduledDate?: Date;
   createdAt: Date;
   updatedAt: Date;
 }
 
-export interface Workstream {
+export interface Project {
   id: string;
   name: string;
   description?: string;

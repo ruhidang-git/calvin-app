@@ -11,12 +11,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { Plus, FolderOpen } from 'lucide-react-native';
 import { TaskManager } from '@/services/TaskManager';
-import { Task, Workstream } from '@/types/Task';
-import { WorkstreamCard } from '@/components/WorkstreamCard';
-import { WorkstreamModal } from '@/components/WorkstreamModal';
+import { Task, Project } from '@/types/Task';
+import { ProjectCard } from '@/components/WorkstreamCard';
+import { ProjectModal } from '@/components/WorkstreamModal';
 
-export default function WorkstreamsScreen() {
-  const [workstreams, setWorkstreams] = useState<Workstream[]>([]);
+export default function ProjectsScreen() {
+  const [Projects, setProjects] = useState<Project[]>([]);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const colorScheme = useColorScheme();
 
@@ -25,26 +25,26 @@ export default function WorkstreamsScreen() {
 
   // Load data on component mount
   useEffect(() => {
-    loadWorkstreams();
+    loadProjects();
   }, []);
 
   // Refresh data when tab gains focus
   useFocusEffect(
     React.useCallback(() => {
-      loadWorkstreams();
+      loadProjects();
     }, [])
   );
 
-  const loadWorkstreams = async () => {
-    const data = await TaskManager.getWorkstreams();
-    setWorkstreams(data);
+  const loadProjects = async () => {
+    const data = await TaskManager.getProjects();
+    setProjects(data);
   };
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <View style={styles.headerContent}>
-          <Text style={styles.title}>Workstreams</Text>
+          <Text style={styles.title}>Projects</Text>
         </View>
         <TouchableOpacity
           style={styles.createButton}
@@ -56,28 +56,28 @@ export default function WorkstreamsScreen() {
 
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         <View style={styles.content}>
-          {workstreams.length === 0 ? (
+          {Projects.length === 0 ? (
             <View style={styles.emptyState}>
               <FolderOpen size={64} color={isDark ? '#6b7280' : '#9ca3af'} />
-              <Text style={styles.emptyTitle}>No workstreams yet</Text>
+              <Text style={styles.emptyTitle}>No Projects yet</Text>
               <Text style={styles.emptyDescription}>
-                Create your first workstream to organize related tasks
+                Create your first Project to organize related tasks
               </Text>
               <TouchableOpacity
                 style={styles.emptyCreateButton}
                 onPress={() => setShowCreateModal(true)}
               >
-                <Text style={styles.emptyCreateButtonText}>Create Workstream</Text>
+                <Text style={styles.emptyCreateButtonText}>Create Project</Text>
               </TouchableOpacity>
             </View>
           ) : (
-            <View style={styles.workstreamsList}>
-              {workstreams.map((workstream) => (
-                <WorkstreamCard
-                  key={workstream.id}
-                  workstream={workstream}
+            <View style={styles.ProjectsList}>
+              {Projects.map((Project) => (
+                <ProjectCard
+                  key={Project.id}
+                  Project={Project}
                   onEdit={() => {}}
-                  onDelete={(id) => TaskManager.deleteWorkstream(id).then(loadWorkstreams)}
+                  onDelete={(id) => TaskManager.deleteProject(id).then(loadProjects)}
                 />
               ))}
             </View>
@@ -93,10 +93,10 @@ export default function WorkstreamsScreen() {
         <Plus size={24} color="#ffffff" strokeWidth={2.5} />
       </TouchableOpacity>
 
-      <WorkstreamModal
+      <ProjectModal
         visible={showCreateModal}
         onClose={() => setShowCreateModal(false)}
-        onWorkstreamCreated={loadWorkstreams}
+        onProjectCreated={loadProjects}
       />
     </SafeAreaView>
   );
@@ -186,7 +186,7 @@ const createStyles = (isDark: boolean) => StyleSheet.create({
     fontWeight: '600',
     fontFamily: 'Inter-SemiBold',
   },
-  workstreamsList: {
+  ProjectsList: {
     gap: 4,
   },
   rightSection: {

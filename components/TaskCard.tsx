@@ -41,17 +41,19 @@ export default function TaskCard({ task, onPress, onComplete, onDelete, onSchedu
     >
       <View style={styles.content}>
         <View style={styles.header}>
-          <TouchableOpacity onPress={onComplete} style={styles.checkbox}>
-            {task.completed ? (
-              <View style={styles.checkedBox}>
-                <Check size={10} color="#ffffff" strokeWidth={3} />
-              </View>
-            ) : (
-              <View style={styles.uncheckedBox}>
-                <Square size={14} color={isDark ? '#9ca3af' : '#6b7280'} strokeWidth={1.5} />
-              </View>
-            )}
-          </TouchableOpacity>
+        {!hideCheckbox && (
+  <TouchableOpacity onPress={onComplete} style={styles.checkbox}>
+    {task.completed ? (
+      <View style={styles.checkedBox}>
+        <Check size={10} color="#ffffff" strokeWidth={3} />
+      </View>
+    ) : (
+      <View style={styles.uncheckedBox}>
+        <Square size={14} color={isDark ? '#9ca3af' : '#6b7280'} strokeWidth={1.5} />
+      </View>
+    )}
+  </TouchableOpacity>
+)}
           
           <View style={styles.taskInfo}>
             <Text style={[styles.title, task.completed && styles.completedTitle]} numberOfLines={2}>
@@ -149,7 +151,7 @@ const createStyles = (isDark: boolean) => StyleSheet.create({
     fontWeight: '500',
     fontFamily: 'Inter-SemiBold',
     color: isDark ? '#ffffff' : '#111827',
-    lineHeight: 16,
+    lineHeight: 22,
     marginBottom: 0,
   },
   completedTitle: {
@@ -160,7 +162,7 @@ const createStyles = (isDark: boolean) => StyleSheet.create({
     fontSize: 12,
     fontFamily: 'Inter-Regular',
     color: isDark ? '#d1d5db' : '#6b7280',
-    lineHeight: 14,
+    lineHeight: 18,
   },
   completedText: {
     color: '#666666',
