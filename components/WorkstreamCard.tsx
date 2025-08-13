@@ -25,9 +25,9 @@ export function ProjectCard({ Project, onEdit, onDelete }: ProjectCardProps) {
     ? Math.round((Project.completedTasks / Project.taskCount) * 100)
     : 0;
 
-  const handlePress = () => {
-    router.push(`/Project/${Project.id}`);
-  };
+    const handlePress = () => {
+      router.push(`/workstream/${Project.id}`);
+    };
 
   return (
     <TouchableOpacity style={styles.container} onPress={handlePress}>

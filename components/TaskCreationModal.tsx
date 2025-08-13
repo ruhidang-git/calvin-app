@@ -64,7 +64,6 @@ export function TaskCreationModal({
         title: title.trim(),
         description: description.trim() || undefined,
         completed: false,
-        priority: 'medium' as const,
         ProjectId: ProjectId,
         scheduledDate: forceUnscheduled || ProjectId ? undefined : new Date(),
       };

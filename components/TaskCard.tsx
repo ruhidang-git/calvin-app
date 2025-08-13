@@ -25,15 +25,6 @@ export default function TaskCard({ task, onPress, onComplete, onDelete, onSchedu
   const isDark = colorScheme === 'dark';
   const styles = createStyles(isDark);
 
-  const getPriorityColor = (priority: string) => {
-    switch (priority) {
-      case 'high': return '#ef4444';
-      case 'medium': return '#f59e0b';
-      case 'low': return '#10b981';
-      default: return '#6b7280';
-    }
-  };
-
   return (
     <TouchableOpacity 
       style={[styles.container, task.completed && styles.completedContainer]} 
